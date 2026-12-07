@@ -1,8 +1,10 @@
 package dev.bsten.farmlnad.datagen;
 
 import dev.bsten.farmlnad.Farmlnad;
+import dev.bsten.farmlnad.init.BlockRegistry;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+import net.minecraft.tags.BlockTags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 
 import java.util.concurrent.CompletableFuture;
@@ -13,6 +15,7 @@ public class ModBlockTagProvider extends BlockTagsProvider {
     }
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-
+        tag(BlockTags.SUPPORTS_CROPS)
+                .add(BlockRegistry.FARMLNAD.key());
     }
 }

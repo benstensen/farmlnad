@@ -1,8 +1,10 @@
 package dev.bsten.farmlnad.init;
 
 import dev.bsten.farmlnad.Farmlnad;
+import dev.bsten.farmlnad.block.FarmlnadBlock;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -11,6 +13,16 @@ import java.util.function.Function;
 
 public class BlockRegistry {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Farmlnad.MOD_ID);
+
+    public static final DeferredBlock<Block> FARMLNAD = registerBlock(
+            "farmlnad",
+            properties -> new FarmlnadBlock(
+                    properties
+                            .strength(3f)
+                            .lightLevel(state -> 7)
+                            .sound(SoundType.AMETHYST)
+            )
+    );
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Function<BlockBehaviour.Properties, T> function) {
         DeferredBlock<T> block = BLOCKS.registerBlock(name, function);

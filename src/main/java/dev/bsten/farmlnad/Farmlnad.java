@@ -4,14 +4,18 @@ package dev.bsten.farmlnad;
 import com.mojang.logging.LogUtils;
 import dev.bsten.farmlnad.init.BlockRegistry;
 import dev.bsten.farmlnad.init.ItemRegistry;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import org.slf4j.Logger;
 
+@Mod(Farmlnad.MOD_ID)
 public class Farmlnad {
     public static final String MOD_ID = "farmlnad";
     public static final String NAME = "Farmlnad";
@@ -24,9 +28,17 @@ public class Farmlnad {
         ItemRegistry.ITEMS.register(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
+
+        modEventBus.addListener(this::addCreative);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {}
+
+    private void addCreative(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
+            event.accept(BlockRegistry.FARMLNAD);
+        }
+    }
 
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) { LOGGER.info("Running Farmlnad#onServerStarting"); }
