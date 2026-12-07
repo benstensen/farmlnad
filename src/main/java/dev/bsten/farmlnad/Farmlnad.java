@@ -2,9 +2,11 @@ package dev.bsten.farmlnad;
 
 
 import com.mojang.logging.LogUtils;
+import dev.bsten.farmlnad.block.FarmlnadBlock;
 import dev.bsten.farmlnad.init.BlockRegistry;
 import dev.bsten.farmlnad.init.ItemRegistry;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -12,6 +14,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import org.slf4j.Logger;
 
@@ -37,6 +40,14 @@ public class Farmlnad {
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
             event.accept(BlockRegistry.FARMLNAD);
+        }
+    }
+
+    @SubscribeEvent
+    private void onFarmlandTrample(BlockEvent.FarmlandTrampleEvent event) {
+        BlockState blockState = event.getLevel().getBlockState(event.getPos());
+        if (blockState.getBlock() instanceof FarmlnadBlock) {
+            event.setCanceled(true);
         }
     }
 
