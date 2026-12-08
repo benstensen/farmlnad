@@ -25,5 +25,10 @@ public class ModBlockTagProvider extends BlockTagsProvider {
                 .add(BlockRegistry.RICH_FARMLNAD.key())
                 .add(BlockRegistry.RICHER_FARMLNAD.key())
                 .add(BlockRegistry.RICHEST_FARMLNAD.key());
+        tag(BlockTags.BLOCKS_MOTION_NO_LEAVES)
+                .add(BlockRegistry.FARMLNAD.key())
+                .add(BlockRegistry.RICH_FARMLNAD.key())
+                .add(BlockRegistry.RICHER_FARMLNAD.key())
+                .add(BlockRegistry.RICHEST_FARMLNAD.key());
     }
 }
