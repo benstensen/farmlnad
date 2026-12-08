@@ -1,25 +1,24 @@
 
-Installation information
+Farmlnad
 =======
+**Status**: Under Development. Core Farmlnad functionality implemented.
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+This mod adds a [Snad](https://modrinth.com/mod/snad)-like block that accelerates the growth of crops that can be planted on vanilla farmland. The Farml**na**d block has inherent growth acceleration, lighting, and durability with respect to vanilla farmland (cannot be trampled or converted to dirt by placing a block on top). It also accelerates growth on redstone tick.
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+To offset the power that this block provides, crafting requires a netherite hoe (consumed) and several dirt variants (Grass, Dirt, Mycelium, Rooted Dirt). In the near future, I will also add configuration options to alter the behavior of farmlnad to allow for config-based balancing.
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+I will also be adding some farmlnad variants that provide various other pieces of functionality. You can pick through my thought processes in [BRAINDUMP.md](/BRAINDUMP.md) to see the problems that I'm trying to solve with this mod, as well as the brainstorming of different snags in the design and subsequent ideas for solutions.
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+Please feel free to read through my code, provide feedback, and contribute if you'd like! I'm new to modding, and I'd love to get an idea of best practices from folks who have shipped successful mods.
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+
+
+Development
+=======
+Clone this repository. I've had no trouble using IntelliJ Idea for this development, and it's free! There are gradle configurations defined in [build.gradle](/build.gradle) that should help get you up and running.
+
+Acknowledgments
+=======
+* BlakeBr0: I referenced the [MysticalAgriculture](https://github.com/BlakeBr0/MysticalAgriculture/) and [Cucumber](https://github.com/BlakeBr0/Cucumber/) repositories for examples of code in a production mod to help learn more about the NeoForge APIs.
+* Direwolf20 and other contributors: I referenced the [JustDireThings](https://github.com/Direwolf20-MC/JustDireThings/) repository for examples of code related to tick acceleration in a production mod.
+* Kaupenjoe: For his [NeoForge modding tutorials](https://youtube.com/playlist?list=PLKGarocXCE1FMoAF23TXkprPCuKmAdcTg).
