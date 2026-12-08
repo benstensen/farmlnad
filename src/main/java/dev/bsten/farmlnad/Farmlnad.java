@@ -4,6 +4,7 @@ package dev.bsten.farmlnad;
 import com.mojang.logging.LogUtils;
 import dev.bsten.farmlnad.block.FarmlnadBlock;
 import dev.bsten.farmlnad.setup.BlockRegistry;
+import dev.bsten.farmlnad.setup.Config;
 import dev.bsten.farmlnad.setup.ItemRegistry;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.state.BlockState;
@@ -11,6 +12,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
@@ -33,6 +35,8 @@ public class Farmlnad {
         NeoForge.EVENT_BUS.register(this);
 
         modEventBus.addListener(this::addCreative);
+
+        modContainer.registerConfig(ModConfig.Type.SYNCED, Config.SPEC);
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {}

@@ -1,5 +1,6 @@
 package dev.bsten.farmlnad.block;
 
+import dev.bsten.farmlnad.setup.Config;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
@@ -92,7 +93,7 @@ public class FarmlnadBlock extends FarmlandBlock {
 
         level.setBlock(pos, state.cycle(POWERED), Block.UPDATE_CLIENTS);
 
-        if (!wasPowered) { // Unpowered -> Powered
+        if (!wasPowered && Config.GROW_ON_REDSTONE_PULSE.getAsBoolean()) { // Unpowered -> Powered
             BlockPos cropPos = pos.above();
             tryBoneMeal(level, cropPos, true);
         }

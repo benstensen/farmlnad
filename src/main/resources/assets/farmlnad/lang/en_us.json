@@ -1,4 +1,8 @@
 {
   "block.farmlnad.farmlnad": "Farmlnad",
-  "item.farmlnad.farmlnad": "Farmlnad"
+
+  "farmlnad.configuration.growOnRedstonePulse": "Grow On Redstone Pulse",
+  "farmlnad.configuration.section.farmlnad.synced.toml.title": "Farmlnad World Settings",
+  "farmlnad.configuration.section.farmlnad.synced.toml": "World Settings",
+  "farmlnad.configuration.title": "%s Configuration"
 }
