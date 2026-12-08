@@ -17,5 +17,7 @@ public class ModBlockTagProvider extends BlockTagsProvider {
     protected void addTags(HolderLookup.Provider provider) {
         tag(BlockTags.SUPPORTS_CROPS)
                 .add(BlockRegistry.FARMLNAD.key());
+        tag(BlockTags.MINEABLE_WITH_SHOVEL)
+                .add(BlockRegistry.FARMLNAD.key());
     }
 }

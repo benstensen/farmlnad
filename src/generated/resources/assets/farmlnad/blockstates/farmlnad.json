@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "moisture=0": {
+      "model": "farmlnad:block/farmlnad"
+    },
+    "moisture=1": {
+      "model": "farmlnad:block/farmlnad"
+    },
+    "moisture=2": {
+      "model": "farmlnad:block/farmlnad"
+    },
+    "moisture=3": {
+      "model": "farmlnad:block/farmlnad"
+    },
+    "moisture=4": {
+      "model": "farmlnad:block/farmlnad"
+    },
+    "moisture=5": {
+      "model": "farmlnad:block/farmlnad"
+    },
+    "moisture=6": {
+      "model": "farmlnad:block/farmlnad"
+    },
+    "moisture=7": {
+      "model": "farmlnad:block/farmlnad_moist"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "F": "minecraft:farmland",
+    "G": "minecraft:grass_block",
+    "M": "minecraft:mycelium",
+    "N": "minecraft:netherite_hoe",
+    "R": "minecraft:rooted_dirt"
+  },
+  "pattern": [
+    " F ",
+    "GNM",
+    " R "
+  ],
+  "result": {
+    "id": "farmlnad:farmlnad"
+  }
+}

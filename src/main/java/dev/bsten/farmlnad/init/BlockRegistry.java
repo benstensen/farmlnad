@@ -6,6 +6,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -18,9 +19,11 @@ public class BlockRegistry {
             "farmlnad",
             properties -> new FarmlnadBlock(
                     properties
-                            .strength(3f)
-                            .lightLevel(state -> 7)
-                            .sound(SoundType.AMETHYST)
+                            .mapColor(MapColor.DIRT)
+                            .strength(0.6F)
+                            .sound(SoundType.GRAVEL)
+                            .isSuffocating((blockState, blockGetter, blockPos) -> true)
+                            .lightLevel(state -> 8)
             )
     );
 
