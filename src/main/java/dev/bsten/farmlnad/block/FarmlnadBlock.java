@@ -2,9 +2,8 @@ package dev.bsten.farmlnad.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BoneMealItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -16,15 +15,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.redstone.Orientation;
-import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.common.FarmlandWaterManager;
 import org.jspecify.annotations.Nullable;
 
 public class FarmlnadBlock extends FarmlandBlock {
     public static final BooleanProperty POWERED = BooleanProperty.create("powered");
 
-    public static final int MIN_TICKS_PER_GROW = 100;
-    public static final int MAX_TICKS_PER_GROW = 300;
+    public static final int MIN_TICKS_PER_GROW = 100; //  5 seconds
+    public static final int MAX_TICKS_PER_GROW = 300; // 15 seconds
 
     public FarmlnadBlock(Properties properties) {
         Block baseBlock = Blocks.DIRT;
@@ -34,20 +32,6 @@ public class FarmlnadBlock extends FarmlandBlock {
     }
 
     /* OVERRIDES */
-    @Override // This one is just for testing, remove with release.
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (!player.isCrouching()) return InteractionResult.PASS;
-
-        BlockPos cropPos = pos.above();
-
-        if (level.isClientSide()) {
-            return canBoneMeal(level, cropPos) ? InteractionResult.SUCCESS : InteractionResult.PASS;
-        }
-
-        boolean appliedBoneMeal = tryBoneMeal(level, cropPos, player);
-        return (appliedBoneMeal) ? InteractionResult.SUCCESS_SERVER : InteractionResult.PASS;
-    }
-
     @Override
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         return true;
@@ -56,7 +40,7 @@ public class FarmlnadBlock extends FarmlandBlock {
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         // Same logic as FarmlandBlock#randomTick, but doesn't ever revert to base block
-        int moisture = (Integer) state.getValue(MOISTURE);
+        int moisture = state.getValue(MOISTURE);
         if (!isNearWater(level, pos) && !level.isRainingAt(pos.above())) {
             if (moisture > 0) {
                 level.setBlock(pos, state.setValue(MOISTURE, moisture - 1), Block.UPDATE_CLIENTS);
@@ -68,7 +52,7 @@ public class FarmlnadBlock extends FarmlandBlock {
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        tryBoneMeal(level, pos.above(), null);
+        tryBoneMeal(level, pos.above(), false);
         level.scheduleTick(pos, this, getNextTickTiming(level));
     }
 
@@ -108,8 +92,9 @@ public class FarmlnadBlock extends FarmlandBlock {
 
         level.setBlock(pos, state.cycle(POWERED), Block.UPDATE_CLIENTS);
 
-        if (!wasPowered) {
-            tryBoneMeal(level, pos.above(), null);
+        if (!wasPowered) { // Unpowered -> Powered
+            BlockPos cropPos = pos.above();
+            tryBoneMeal(level, cropPos, true);
         }
     }
 
@@ -123,18 +108,15 @@ public class FarmlnadBlock extends FarmlandBlock {
                 .filterState((state) -> farmlnad.canBeHydrated(level, pos, state.getFluidState())).anyMatched() || FarmlandWaterManager.hasBlockWaterTicket(level, pos);
     }
 
-    private static boolean tryBoneMeal(Level level, BlockPos cropPos, @Nullable Player player) {
-        return BoneMealItem.applyBonemeal(new ItemStack(Items.BONE_MEAL), level, cropPos, player);
-    }
+    private static boolean tryBoneMeal(Level level, BlockPos cropPos, boolean showParticlesOnSuccess) {
+        if (!level.getBlockState(cropPos).is(BlockTags.CROPS)) return false;
 
-    private static boolean canBoneMeal(Level level, BlockPos cropPos) {
-        BlockState cropState = level.getBlockState(cropPos);
-
-        if (cropState.getBlock() instanceof BonemealableBlock bonemealableBlock) {
-            return bonemealableBlock.isValidBonemealTarget(level, cropPos, cropState, BonemealSource.INTERACTION);
+        boolean success = BoneMealItem.applyBonemeal(new ItemStack(Items.BONE_MEAL), level, cropPos, null);
+        if (success && showParticlesOnSuccess) {
+            level.levelEvent(LevelEvent.PARTICLES_BEE_GROWTH, cropPos, 10);
         }
 
-        return false;
+        return success;
     }
 
     private static int getNextTickTiming(Level level) {
