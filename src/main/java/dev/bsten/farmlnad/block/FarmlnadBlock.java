@@ -69,7 +69,7 @@ public class FarmlnadBlock extends FarmlandBlock {
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         tryBoneMeal(level, pos.above(), null);
-        level.scheduleTick(pos, this, random.nextIntBetweenInclusive(MIN_TICKS_PER_GROW, MAX_TICKS_PER_GROW));
+        level.scheduleTick(pos, this, getNextTickTiming(level));
     }
 
     @Override
@@ -86,7 +86,7 @@ public class FarmlnadBlock extends FarmlandBlock {
                 level.setBlock(pos, state.cycle(POWERED), Block.UPDATE_ALL);
             }
         }
-        level.scheduleTick(pos, this, level.getRandom().nextIntBetweenInclusive(MIN_TICKS_PER_GROW, MAX_TICKS_PER_GROW));
+        level.scheduleTick(pos, this, getNextTickTiming(level));
         super.onPlace(state, level, pos, oldState, movedByPiston);
     }
 
@@ -135,6 +135,10 @@ public class FarmlnadBlock extends FarmlandBlock {
         }
 
         return false;
+    }
+
+    private static int getNextTickTiming(Level level) {
+        return level.getRandom().nextIntBetweenInclusive(MIN_TICKS_PER_GROW, MAX_TICKS_PER_GROW);
     }
 
     /* END HELPERS */
