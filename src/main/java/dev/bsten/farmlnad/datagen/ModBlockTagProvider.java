@@ -16,8 +16,14 @@ public class ModBlockTagProvider extends BlockTagsProvider {
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         tag(BlockTags.SUPPORTS_CROPS)
-                .add(BlockRegistry.FARMLNAD.key());
+                .add(BlockRegistry.FARMLNAD.key())
+                .add(BlockRegistry.RICH_FARMLNAD.key())
+                .add(BlockRegistry.RICHER_FARMLNAD.key())
+                .add(BlockRegistry.RICHEST_FARMLNAD.key());
         tag(BlockTags.MINEABLE_WITH_SHOVEL)
-                .add(BlockRegistry.FARMLNAD.key());
+                .add(BlockRegistry.FARMLNAD.key())
+                .add(BlockRegistry.RICH_FARMLNAD.key())
+                .add(BlockRegistry.RICHER_FARMLNAD.key())
+                .add(BlockRegistry.RICHEST_FARMLNAD.key());
     }
 }

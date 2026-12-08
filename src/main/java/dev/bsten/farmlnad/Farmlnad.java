@@ -44,6 +44,9 @@ public class Farmlnad {
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
             event.accept(BlockRegistry.FARMLNAD);
+            event.accept(BlockRegistry.RICH_FARMLNAD);
+            event.accept(BlockRegistry.RICHER_FARMLNAD);
+            event.accept(BlockRegistry.RICHEST_FARMLNAD);
         }
     }
 

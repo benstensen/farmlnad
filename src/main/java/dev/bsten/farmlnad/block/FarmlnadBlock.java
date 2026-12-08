@@ -22,14 +22,17 @@ import org.jspecify.annotations.Nullable;
 public class FarmlnadBlock extends FarmlandBlock {
     public static final BooleanProperty POWERED = BooleanProperty.create("powered");
 
-    public static final int MIN_TICKS_PER_GROW = 100; //  5 seconds
-    public static final int MAX_TICKS_PER_GROW = 300; // 15 seconds
+    private final int minTicksPerGrow;
+    private final int maxTicksPerGrow;
 
-    public FarmlnadBlock(Properties properties) {
+    public FarmlnadBlock(Properties properties, GrowthSpeed growthSpeed) {
         Block baseBlock = Blocks.DIRT;
         super(baseBlock, properties.randomTicks());
 
         this.registerDefaultState(this.defaultBlockState().setValue(POWERED, false));
+
+        minTicksPerGrow = growthSpeed.minTicksPerGrow();
+        maxTicksPerGrow = growthSpeed.maxTicksPerGrow();
     }
 
     /* OVERRIDES */
@@ -120,8 +123,8 @@ public class FarmlnadBlock extends FarmlandBlock {
         return success;
     }
 
-    private static int getNextTickTiming(Level level) {
-        return level.getRandom().nextIntBetweenInclusive(MIN_TICKS_PER_GROW, MAX_TICKS_PER_GROW);
+    private int getNextTickTiming(Level level) {
+        return level.getRandom().nextIntBetweenInclusive(minTicksPerGrow, maxTicksPerGrow);
     }
 
     /* END HELPERS */

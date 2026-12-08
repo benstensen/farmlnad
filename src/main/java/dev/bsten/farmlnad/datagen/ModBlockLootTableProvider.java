@@ -16,6 +16,9 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
     @Override
     protected void generate() {
         dropSelf(BlockRegistry.FARMLNAD.get());
+        dropSelf(BlockRegistry.RICH_FARMLNAD.get());
+        dropSelf(BlockRegistry.RICHER_FARMLNAD.get());
+        dropSelf(BlockRegistry.RICHEST_FARMLNAD.get());
     }
 
     @Override

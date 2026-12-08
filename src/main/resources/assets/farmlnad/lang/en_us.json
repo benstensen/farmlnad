@@ -1,5 +1,8 @@
 {
   "block.farmlnad.farmlnad": "Farmlnad",
+  "block.farmlnad.rich_farmlnad": "Rich Farmlnad",
+  "block.farmlnad.richer_farmlnad": "Richer Farmlnad",
+  "block.farmlnad.richest_farmlnad":"Richest Farmlnad",
 
   "farmlnad.configuration.growOnRedstonePulse": "Grow On Redstone Pulse",
   "farmlnad.configuration.section.farmlnad.synced.toml.title": "Farmlnad World Settings",
