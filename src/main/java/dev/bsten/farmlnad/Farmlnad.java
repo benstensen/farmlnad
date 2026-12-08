@@ -3,8 +3,8 @@ package dev.bsten.farmlnad;
 
 import com.mojang.logging.LogUtils;
 import dev.bsten.farmlnad.block.FarmlnadBlock;
-import dev.bsten.farmlnad.init.BlockRegistry;
-import dev.bsten.farmlnad.init.ItemRegistry;
+import dev.bsten.farmlnad.setup.BlockRegistry;
+import dev.bsten.farmlnad.setup.ItemRegistry;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.IEventBus;

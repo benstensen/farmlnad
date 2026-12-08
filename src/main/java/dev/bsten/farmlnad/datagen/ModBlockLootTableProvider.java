@@ -1,6 +1,6 @@
 package dev.bsten.farmlnad.datagen;
 
-import dev.bsten.farmlnad.init.BlockRegistry;
+import dev.bsten.farmlnad.setup.BlockRegistry;
 import net.minecraft.core.Holder;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;

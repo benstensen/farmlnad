@@ -1,7 +1,7 @@
 package dev.bsten.farmlnad.datagen;
 
 import dev.bsten.farmlnad.Farmlnad;
-import dev.bsten.farmlnad.init.BlockRegistry;
+import dev.bsten.farmlnad.setup.BlockRegistry;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;

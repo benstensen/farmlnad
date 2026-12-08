@@ -1,6 +1,6 @@
 package dev.bsten.farmlnad.datagen;
 
-import dev.bsten.farmlnad.init.BlockRegistry;
+import dev.bsten.farmlnad.setup.BlockRegistry;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;

@@ -1,7 +1,7 @@
 package dev.bsten.farmlnad.datagen;
 
 import dev.bsten.farmlnad.Farmlnad;
-import dev.bsten.farmlnad.init.BlockRegistry;
+import dev.bsten.farmlnad.setup.BlockRegistry;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;

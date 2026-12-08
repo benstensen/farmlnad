@@ -1,4 +1,4 @@
-package dev.bsten.farmlnad.init;
+package dev.bsten.farmlnad.setup;
 
 import dev.bsten.farmlnad.Farmlnad;
 import net.neoforged.neoforge.registries.DeferredRegister;
