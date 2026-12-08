@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "moisture=0": {
+      "model": "farmlnad:block/richer_farmlnad"
+    },
+    "moisture=1": {
+      "model": "farmlnad:block/richer_farmlnad"
+    },
+    "moisture=2": {
+      "model": "farmlnad:block/richer_farmlnad"
+    },
+    "moisture=3": {
+      "model": "farmlnad:block/richer_farmlnad"
+    },
+    "moisture=4": {
+      "model": "farmlnad:block/richer_farmlnad"
+    },
+    "moisture=5": {
+      "model": "farmlnad:block/richer_farmlnad"
+    },
+    "moisture=6": {
+      "model": "farmlnad:block/richer_farmlnad"
+    },
+    "moisture=7": {
+      "model": "farmlnad:block/richer_farmlnad_moist"
+    }
+  }
+}

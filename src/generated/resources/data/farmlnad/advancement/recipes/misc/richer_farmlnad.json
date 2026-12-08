@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_rich_farmlnad": {
+      "conditions": {
+        "items": [
+          {
+            "items": "farmlnad:rich_farmlnad"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "farmlnad:richer_farmlnad"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_rich_farmlnad"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "farmlnad:richer_farmlnad"
+    ]
+  }
+}

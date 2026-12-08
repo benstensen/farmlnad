@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "F": "farmlnad:richer_farmlnad",
+    "N": "minecraft:netherite_ingot"
+  },
+  "pattern": [
+    " N ",
+    "NFN",
+    " N "
+  ],
+  "result": {
+    "id": "farmlnad:richest_farmlnad"
+  }
+}
