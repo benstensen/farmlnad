@@ -23,6 +23,9 @@ import org.jspecify.annotations.Nullable;
 public class FarmlnadBlock extends FarmlandBlock {
     public static final BooleanProperty POWERED = BooleanProperty.create("powered");
 
+    public static final int MIN_TICKS_PER_GROW = 100;
+    public static final int MAX_TICKS_PER_GROW = 300;
+
     public FarmlnadBlock(Properties properties) {
         Block baseBlock = Blocks.DIRT;
         super(baseBlock, properties.randomTicks());
@@ -33,18 +36,12 @@ public class FarmlnadBlock extends FarmlandBlock {
     /* OVERRIDES */
     @Override // This one is just for testing, remove with release.
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        if (!player.isCrouching()) return InteractionResult.PASS;
+
         BlockPos cropPos = pos.above();
 
         if (level.isClientSide()) {
-            BlockState cropState = level.getBlockState(cropPos);
-
-            if (cropState.getBlock() instanceof BonemealableBlock bonemealableBlock) {
-                if (bonemealableBlock.isValidBonemealTarget(level, cropPos, cropState, BonemealSource.INTERACTION)) {
-                    return InteractionResult.SUCCESS;
-                }
-            }
-
-            return InteractionResult.PASS;
+            return canBoneMeal(level, cropPos) ? InteractionResult.SUCCESS : InteractionResult.PASS;
         }
 
         boolean appliedBoneMeal = tryBoneMeal(level, cropPos, player);
@@ -71,13 +68,26 @@ public class FarmlnadBlock extends FarmlandBlock {
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        super.tick(state, level, pos, random);
+        tryBoneMeal(level, pos.above(), null);
+        level.scheduleTick(pos, this, random.nextIntBetweenInclusive(MIN_TICKS_PER_GROW, MAX_TICKS_PER_GROW));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(POWERED);
         super.createBlockStateDefinition(builder);
+    }
+
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        if (!oldState.is(this)) {
+            // Update POWERED state if block is powered and should not be, or vice versa
+            if (state.getValue(POWERED) != level.hasNeighborSignal(pos)) {
+                level.setBlock(pos, state.cycle(POWERED), Block.UPDATE_ALL);
+            }
+        }
+        level.scheduleTick(pos, this, level.getRandom().nextIntBetweenInclusive(MIN_TICKS_PER_GROW, MAX_TICKS_PER_GROW));
+        super.onPlace(state, level, pos, oldState, movedByPiston);
     }
 
     @Override
@@ -97,6 +107,10 @@ public class FarmlnadBlock extends FarmlandBlock {
         if (wasPowered == hasNeighborSignal) return; // No need to update POWERED
 
         level.setBlock(pos, state.cycle(POWERED), Block.UPDATE_CLIENTS);
+
+        if (!wasPowered) {
+            tryBoneMeal(level, pos.above(), null);
+        }
     }
 
     /* END OVERRIDES */
@@ -110,13 +124,17 @@ public class FarmlnadBlock extends FarmlandBlock {
     }
 
     private static boolean tryBoneMeal(Level level, BlockPos cropPos, @Nullable Player player) {
-        boolean success = BoneMealItem.applyBonemeal(new ItemStack(Items.BONE_MEAL), level, cropPos, player);
+        return BoneMealItem.applyBonemeal(new ItemStack(Items.BONE_MEAL), level, cropPos, player);
+    }
 
-        if (success) {
-            level.levelEvent(LevelEvent.PARTICLES_AND_SOUND_PLANT_GROWTH, cropPos, 10);
+    private static boolean canBoneMeal(Level level, BlockPos cropPos) {
+        BlockState cropState = level.getBlockState(cropPos);
+
+        if (cropState.getBlock() instanceof BonemealableBlock bonemealableBlock) {
+            return bonemealableBlock.isValidBonemealTarget(level, cropPos, cropState, BonemealSource.INTERACTION);
         }
 
-        return success;
+        return false;
     }
 
     /* END HELPERS */
